@@ -88,299 +88,179 @@ p.ex1 {
         peer-reviewed articles, journals and reliable scientific resources.
        </p>   
        <hr>
-<div id="dds-interactive-widget">
+
+  <div id="dds-scroll-syringe" aria-hidden="true">
   <style>
-    #dds-interactive-widget {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      max-width: 860px;
-      margin: 2rem auto;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      overflow: hidden;
-      color: #1e293b;
-    }
-
-    .dds-header {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 1.25rem 1.5rem;
-    }
-
-    .dds-header h3 {
-      margin: 0 0 0.25rem 0;
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
-    .dds-header p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: #94a3b8;
-    }
-
-    .dds-body {
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    .dds-diagram-pane {
-      flex: 1 1 340px;
-      background: #f8fafc;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
-      border-right: 1px solid #e2e8f0;
-      min-height: 440px;
-    }
-
-    .dds-svg-container {
-      position: relative;
-      width: 240px;
-      height: 400px;
-    }
-
-    .dds-svg-container svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Pulsing Hotspots */
-    .dds-hotspot {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #0284c7;
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35);
-      cursor: pointer;
-      transform: translate(-50%, -50%);
-      transition: all 0.2s ease;
-      padding: 0;
-    }
-
-    .dds-hotspot::after {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 2px solid #0284c7;
-      animation: dds-pulse 2s infinite;
-    }
-
-    .dds-hotspot:hover,
-    .dds-hotspot.active {
-      background: #e11d48;
-      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.35);
-      transform: translate(-50%, -50%) scale(1.18);
-      z-index: 10;
-    }
-
-    .dds-hotspot.active::after {
-      border-color: #e11d48;
-    }
-
-    @keyframes dds-pulse {
-      0% { transform: scale(0.9); opacity: 0.8; }
-      70% { transform: scale(1.6); opacity: 0; }
-      100% { transform: scale(1.6); opacity: 0; }
-    }
-
-    /* Info Panel */
-    .dds-info-pane {
-      flex: 1 1 380px;
-      padding: 1.75rem;
+    #dds-scroll-syringe {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 72px;
+      z-index: 9999;
+      pointer-events: none;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
-    .dds-era-badge {
-      display: inline-block;
-      background: #e0f2fe;
+    #dds-scroll-syringe svg {
+      width: 56px;
+      height: 240px;
+      overflow: visible;
+    }
+
+    #dds-scroll-pct {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
       color: #0369a1;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
     }
 
-    .dds-title {
-      margin: 0 0 0.75rem 0;
-      font-size: 1.4rem;
-      color: #0f172a;
-    }
-
-    .dds-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .dds-metric-box {
-      background: #f1f5f9;
-      padding: 0.75rem;
-      border-radius: 8px;
-    }
-
-    .dds-metric-label {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      color: #64748b;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .dds-metric-val {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .dds-section-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #475569;
-      margin: 0 0 0.25rem 0;
-    }
-
-    .dds-text {
-      margin: 0 0 1rem 0;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: #334155;
-    }
-
-    .dds-nav-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .dds-pill {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #475569;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .dds-pill:hover {
-      background: #e2e8f0;
-    }
-
-    .dds-pill.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+    /* Hide on narrow mobile screens so it doesn't cover article text */
+    @media (max-width: 900px) {
+      #dds-scroll-syringe {
+        display: none;
+      }
     }
   </style>
 
-  <div class="dds-header">
-    <h3>Explore Drug Delivery Routes &amp; Mechanisms</h3>
-    <p>Click any pulsing hotspot on the body diagram or select a route below to compare pharmacokinetics.</p>
-  </div>
+  <svg viewBox="0 0 80 310" fill="none" xmlns="http://w3.org">
+    <defs>
+      <!-- Clip path for liquid inside the vial -->
+      <clipPath id="vial-liquid-clip">
+        <rect x="18" y="218" width="44" height="72" rx="6" />
+      </clipPath>
+      <!-- Clip path for liquid inside the syringe barrel -->
+      <clipPath id="syringe-liquid-clip">
+        <rect x="31" y="52" width="18" height="68" rx="2" />
+      </clipPath>
+    </defs>
 
-  <div class="dds-body">
-    <!-- Left Column: Interactive SVG Diagram -->
-    <div class="dds-diagram-pane">
-      <div class="dds-svg-container">
-        <!-- Clean Anatomical Silhouette SVG -->
-        <svg viewBox="0 0 200 360" fill="none" xmlns="http://w3.org">
-          <!-- Body Outline -->
-          <path d="M100 18 C116 18 128 30 128 46 C128 58 121 68 112 72 L112 82 L148 94 C158 98 164 108 166 120 L176 192 C177 200 171 206 164 205 C158 204 154 199 153 192 L144 132 L138 132 L138 215 L146 335 C147 344 140 350 132 350 C125 350 120 344 119 336 L104 235 L96 235 L81 336 C80 344 75 350 68 350 C60 350 53 344 54 335 L62 215 L62 132 L56 132 L47 192 C46 199 42 204 36 205 C29 206 23 200 24 192 L34 120 C36 108 42 98 52 94 L88 82 L88 72 C79 68 72 58 72 46 C72 30 84 18 100 18 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-          <!-- Lungs Schematic -->
-          <path d="M94 102 C82 104 74 118 74 136 C74 146 82 150 94 148 Z M106 102 C118 104 126 118 126 136 C126 146 118 150 106 148 Z" fill="#cbd5e1"/>
-          <!-- GI Tract Schematic -->
-          <path d="M90 162 C108 160 116 172 106 182 C96 190 82 186 84 198 C86 208 114 206 114 216" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <!-- Vascular Line (Arm) -->
-          <path d="M142 115 L164 185" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>
-        </svg>
+    <!-- ================= MEDICINE VIAL (STATIONARY AT BOTTOM) ================= -->
+    <g id="dds-vial">
+      <!-- Vial Glass Body -->
+      <rect x="16" y="216" width="48" height="76" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+      
+      <!-- Vial Liquid (drains as user scrolls) -->
+      <g clip-path="url(#vial-liquid-clip)">
+        <rect id="dds-vial-fluid" x="18" y="226" width="44" height="64" fill="#38bdf8" opacity="0.85"/>
+        <!-- Liquid surface meniscus -->
+        <line id="dds-vial-meniscus" x1="18" y1="226" x2="62" y2="226" stroke="#0284c7" stroke-width="2"/>
+      </g>
 
-        <!-- Hotspots positioned over key anatomical sites -->
-        <button class="dds-hotspot active" style="top: 34%; left: 43%;" data-route="inhalation" aria-label="Inhalation Route"></button>
-        <button class="dds-hotspot" style="top: 52%; left: 50%;" data-route="oral" aria-label="Oral Route"></button>
-        <button class="dds-hotspot" style="top: 44%; left: 79%;" data-route="iv" aria-label="Intravenous Route"></button>
-        <button class="dds-hotspot" style="top: 32%; left: 22%;" data-route="transdermal" aria-label="Transdermal Route"></button>
-        <button class="dds-hotspot" style="top: 39%; left: 56%;" data-route="nanoparticle" aria-label="Targeted Nanoparticles"></button>
-      </div>
-    </div>
+      <!-- Vial Glass Highlight -->
+      <rect x="21" y="222" width="5" height="62" rx="2.5" fill="#ffffff" opacity="0.7"/>
 
-    <!-- Right Column: Dynamic Details -->
-    <div class="dds-info-pane">
-      <div>
-        <span class="dds-era-badge" id="dds-era">1956 (Pressurized MDI) &rarr; Modern Smart Inhalers</span>
-        <h4 class="dds-title" id="dds-title">Inhalation &amp; Pulmonary Delivery</h4>
+      <!-- Vial Neck -->
+      <rect x="27" y="202" width="26" height="14" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
 
-        <div class="dds-metrics">
-          <div class="dds-metric-box">
-            <span class="dds-metric-label">Onset Time</span>
-            <span class="dds-metric-val" id="dds-onset">Seconds to Minutes</span>
-          </div>
-          <div class="dds-metric-box">
-            <span class="dds-metric-label">Bioavailability</span>
-            <span class="dds-metric-val" id="dds-bio">10% – 30% (Systemic)</span>
-          </div>
-        </div>
+      <!-- Aluminum Crimp Cap & Rubber Stopper -->
+      <rect x="24" y="193" width="32" height="10" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <rect x="33" y="191" width="14" height="4" rx="1" fill="#e11d48"/>
+    </g>
 
-        <p class="dds-section-label">Mechanism &amp; Evolution</p>
-        <p class="dds-text" id="dds-mech">Delivers micronized aerosols directly to the massive alveolar surface area of the lungs, bypassing hepatic first-pass metabolism. Evolved from ancient medicinal vapors to the 1956 metered-dose inhaler (MDI) and modern dry-powder biologics.</p>
+    <!-- ================= SYRINGE ASSEMBLY (MOVES DOWN ON SCROLL) ================= -->
+    <g id="dds-syringe-group">
+      <!-- Steel Needle -->
+      <line x1="40" y1="132" x2="40" y2="188" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Bevel tip -->
+      <polygon points="39,188 41,188 40,193" fill="#334155"/>
 
-        <p class="dds-section-label">Clinical Impact</p>
-        <p class="dds-text" id="dds-impact">Revolutionized asthma and COPD management with rapid local relief, and now enables needle-free systemic delivery of peptides like inhaled insulin.</p>
-      </div>
+      <!-- Needle Hub -->
+      <rect x="36" y="122" width="8" height="10" rx="1.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.5"/>
 
-      <!-- Bottom Quick-Select Pills -->
-      <div class="dds-nav-pills">
-        <button class="dds-pill active" data-route="inhalation">Inhalation</button>
-        <button class="dds-pill" data-route="oral">Oral</button>
-        <button class="dds-pill" data-route="iv">Intravenous</button>
-        <button class="dds-pill" data-route="transdermal">Transdermal</button>
-        <button class="dds-pill" data-route="nanoparticle">Nanoparticles</button>
-      </div>
-    </div>
-  </div>
+      <!-- Syringe Fluid (inside barrel) -->
+      <g clip-path="url(#syringe-liquid-clip)">
+        <rect id="dds-syringe-fluid" x="31" y="54" width="18" height="66" fill="#0ea5e9" opacity="0.75"/>
+      </g>
+
+      <!-- Syringe Barrel -->
+      <rect x="30" y="50" width="20" height="72" rx="2" fill="rgba(255,255,255,0.35)" stroke="#334155" stroke-width="2.2"/>
+
+      <!-- Barrel Finger Flanges -->
+      <rect x="22" y="48" width="36" height="4" rx="2" fill="#334155"/>
+
+      <!-- Graduation Tick Marks -->
+      <line x1="30" y1="64" x2="36" y2="64" stroke="#334155" stroke-width="1.5"/>
+      <line x1="30" y1="76" x2="38" y2="76" stroke="#334155" stroke-width="1.5"/>
+      <line x1="30" y1="88" x2="36" y2="88" stroke="#334155" stroke-width="1.5"/>
+      <line x1="30" y1="100" x2="38" y2="100" stroke="#334155" stroke-width="1.5"/>
+      <line x1="30" y1="112" x2="36" y2="112" stroke="#334155" stroke-width="1.5"/>
+
+      <!-- Plunger Assembly (moves further down inside barrel as it injects) -->
+      <g id="dds-plunger-group">
+        <!-- Rubber Stopper -->
+        <rect x="31.5" y="52" width="17" height="6" rx="1" fill="#0f172a"/>
+        <!-- Plunger Rod -->
+        <rect x="37.5" y="12" width="5" height="40" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+        <!-- Thumb Press -->
+        <rect x="26" y="8" width="28" height="4.5" rx="2" fill="#334155"/>
+      </g>
+    </g>
+  </svg>
+
+  <span id="dds-scroll-pct">0%</span>
 
   <script>
     (function () {
-      const routeData = {
-        inhalation: {
-          era: "1956 (Pressurized MDI) → Modern Dry-Powder Systems",
-          title: "Inhalation & Pulmonary Delivery",
-          onset: "Seconds to Minutes",
-          bio: "10% – 30% (Systemic)",
-          mech: "Delivers micronized aerosols (1–5 µm) directly to the alveolar surface area of the lungs, bypassing hepatic first-pass metabolism. Evolved from ancient herbal smokes to the 1956 metered-dose inhaler and breath-actuated devices.",
-          impact: "Transformed asthma and COPD care with immediate bronchodilation while minimizing systemic side effects."
-        },
-        oral: {
-          era: "Ancient Formulations → 1952 Sustained-Release Spansules",
-          title: "Oral & Controlled-Release Systems",
-          onset: "30 – 90 Minutes",
-          bio: "5% – 80% (Variable)",
-          mech: "Absorbed across the gastrointestinal epithelium and routed through the portal vein (first-pass metabolism). Modern enteric coatings and osmotic pumps control dissolution rates across specific pH zones.",
-          impact: "Remains the gold standard for patient adherence; sustained-release capsules eliminated dangerous blood-level peaks and troughs."
-        },
-        iv: {
-          era: "1853 (Hypodermic Syringe) → Smart Infusion Pumps",
-          title: "Intravenous (IV) Administration",
-          onset: "Immediate (15 – 30 Sec)",
-          bio: "100% (Reference Standard)",
+      const syringeGroup = document.getElementById("dds-syringe-group");
+      const plungerGroup = document.getElementById("dds-plunger-group");
+      const syringeFluid = document.getElementById("dds-syringe-fluid");
+      const vialFluid = document.getElementById("dds-vial-fluid");
+      const vialMeniscus = document.getElementById("dds-vial-meniscus");
+      const pctLabel = document.getElementById("dds-scroll-pct");
+
+      function updateSyringeOnScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        
+        // Calculate scroll progress from 0 to 1
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+        // Phase 1 (0% to 35% scroll): Needle lowers and pierces the vial stopper
+        const insertProgress = Math.min(progress / 0.35, 1);
+        const syringeTranslateY = insertProgress * 46; // Moves needle tip into vial
+        syringeGroup.setAttribute("transform", `translate(0, ${syringeTranslateY})`);
+
+        // Phase 2 (35% to 100% scroll): Plunger pushes down & fluid transfers
+        const injectProgress = progress > 0.35 ? (progress - 0.35) / 0.65 : 0;
+        const plungerTranslateY = injectProgress * 58;
+        plungerGroup.setAttribute("transform", `translate(0, ${plungerTranslateY})`);
+
+        // Shrink fluid inside syringe barrel as plunger pushes down
+        const barrelFluidY = 54 + plungerTranslateY;
+        const barrelFluidHeight = Math.max(66 - plungerTranslateY, 0);
+        syringeFluid.setAttribute("y", barrelFluidY);
+        syringeFluid.setAttribute("height", barrelFluidHeight);
+
+        // Adjust vial liquid level (rises slightly as drug is injected into vial)
+        const vialTopY = 248 - (injectProgress * 22);
+        const vialHeight = 290 - vialTopY;
+        vialFluid.setAttribute("y", vialTopY);
+        vialFluid.setAttribute("height", vialHeight);
+        vialMeniscus.setAttribute("y1", vialTopY);
+        vialMeniscus.setAttribute("y2", vialTopY);
+
+        // Update percentage readout
+        pctLabel.textContent = `${Math.round(progress * 100)}%`;
+      }
+
+      window.addEventListener("scroll", updateSyringeOnScroll, { passive: true });
+      window.addEventListener("resize", updateSyringeOnScroll);
+      updateSyringeOnScroll();
+    })();
+  </script>
+</div>
+
 
         <h3 id="Introduction">Introduction</h3>
        
