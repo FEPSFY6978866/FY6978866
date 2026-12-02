@@ -86,172 +86,7 @@ p.ex1 {
         future developments and challenges in science, including developing more personalised treatments. This article evaluates
         the role of scientific advancements in shaping the past, present and future approches to healthcare with the use of 
         peer-reviewed articles, journals and reliable scientific resources.
-       </p>
-     <style>
-  /* Fixed Side-Rail Container */
-  #dds-side-penetration {
-    position: fixed;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 999;
-    width: 155px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(6px);
-    border: 1px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 12px 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    font-family: system-ui, -apple-system, sans-serif;
-    text-align: center;
-  }
-
-  .dds-side-title {
-    font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #0369a1;
-    margin-bottom: 6px;
-  }
-
-  .dds-side-status {
-    margin-top: 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #0f172a;
-    background: #f1f5f9;
-    padding: 5px 6px;
-    border-radius: 6px;
-    line-height: 1.25;
-    transition: all 0.2s ease;
-  }
-
-  /* Hide on narrow mobile screens so article text stays unobstructed */
-  @media (max-width: 1120px) {
-    #dds-side-penetration {
-      display: none;
-    }
-  }
-</style>
-
-<!-- FIXED SIDE VISUAL -->
-<aside id="dds-side-penetration" aria-label="Scroll-driven Nanoparticle Delivery">
-  <div class="dds-side-title">Scroll Depth</div>
-
-  <svg viewBox="0 0 130 340" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #94a3b8; background: #f8fafc; display: block;">
-    
-    <!-- 1. Surface / Air Zone (y: 0 to 65) -->
-    <rect x="0" y="0" width="130" height="65" fill="#f0f9ff" />
-    <text x="65" y="16" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Surface Application</text>
-
-    <!-- 2. Stratum Corneum ("Brick & Mortar", y: 65 to 110) -->
-    <rect x="0" y="65" width="130" height="45" fill="#d97706" />
-    <!-- Corneocyte bricks -->
-    <rect x="6" y="71" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="48" y="71" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="90" y="71" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="24" y="84" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="68" y="84" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="6" y="97" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="48" y="97" width="34" height="8" rx="2" fill="#fef3c7" />
-    <rect x="90" y="97" width="34" height="8" rx="2" fill="#fef3c7" />
-    <text x="65" y="91" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#451a03" style="paint-order: stroke; stroke: #fef3c7; stroke-width: 2px;">Stratum Corneum</text>
-
-    <!-- 3. Viable Epidermis (y: 110 to 195) -->
-    <rect x="0" y="110" width="130" height="85" fill="#fed7aa" />
-    <text x="65" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#9a3412">Viable Epidermis</text>
-
-    <!-- 4. Dermis & Blood Vessel (y: 195 to 290) -->
-    <rect x="0" y="195" width="130" height="95" fill="#fecdd3" />
-    <text x="65" y="212" text-anchor="middle" font-size="9" font-weight="bold" fill="#9f1239">Dermis</text>
-    <!-- Blood Vessel -->
-    <path d="M0,252 Q65,240 130,252" fill="none" stroke="#e11d48" stroke-width="16" />
-    <text x="65" y="255" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">Systemic Vessel</text>
-
-    <!-- 5. Hypodermis (y: 290 to 340) -->
-    <rect x="0" y="290" width="130" height="50" fill="#fef08a" />
-    <text x="65" y="318" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#854d0e">Hypodermis</text>
-
-    <!-- Penetration Channel Trail (Grows downward behind the nanoparticle) -->
-    <rect id="dds-channel-trail" x="61" y="38" width="8" height="0" fill="rgba(2, 132, 199, 0.25)" rx="4" />
-
-    <!-- Released Drug Payload Particles (Appear when reaching dermis vessel) -->
-    <g id="dds-released-drugs" opacity="0" style="transition: opacity 0.3s ease;">
-      <circle cx="38" cy="250" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1" />
-      <circle cx="52" cy="254" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1" />
-      <circle cx="78" cy="249" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1" />
-      <circle cx="95" cy="253" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1" />
-    </g>
-
-    <!-- MOVING NANOPARTICLE + MICRONEEDLE TIP -->
-    <g id="dds-moving-carrier" transform="translate(65, 38)">
-      <!-- Microneedle / Penetration Tip -->
-      <polygon points="-9,10 0,26 9,10" fill="#0284c7" />
-      <!-- Outer PEG Stealth Halo -->
-      <circle cx="0" cy="0" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2" />
-      <!-- Lipid Shell -->
-      <circle cx="0" cy="0" r="10.5" fill="#0284c7" />
-      <!-- Drug Core -->
-      <circle cx="0" cy="0" r="5.5" fill="#f43f5e" />
-      <!-- Targeting Ligands -->
-      <line x1="-14" y1="-5" x2="-19" y2="-8" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
-      <line x1="14" y1="-5" x2="19" y2="-8" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
-    </g>
-
-  </svg>
-
-  <div id="dds-side-status" class="dds-side-status">1. Surface Contact</div>
-</aside>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const carrier = document.getElementById("dds-moving-carrier");
-    const trail = document.getElementById("dds-channel-trail");
-    const releasedDrugs = document.getElementById("dds-released-drugs");
-    const statusLabel = document.getElementById("dds-side-status");
-
-    function animateCarrierOnScroll() {
-      const scrollTop = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      
-      // Calculate scroll percentage (0.0 to 1.0)
-      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
-
-      // Move nanoparticle from Y = 38 (Surface) down to Y = 236 (Dermal Blood Vessel)
-      const startY = 38;
-      const endY = 236;
-      const currentY = startY + progress * (endY - startY);
-
-      carrier.setAttribute("transform", `translate(65, ${currentY})`);
-      trail.setAttribute("height", Math.max(0, currentY - startY));
-
-      // Update status text and release drug molecules into the blood vessel near the bottom
-      if (progress < 0.2) {
-        statusLabel.textContent = "1. Surface Contact";
-        statusLabel.style.color = "#0369a1";
-        releasedDrugs.setAttribute("opacity", "0");
-      } else if (progress < 0.45) {
-        statusLabel.textContent = "2. Piercing Stratum Corneum";
-        statusLabel.style.color = "#b45309";
-        releasedDrugs.setAttribute("opacity", "0");
-      } else if (progress < 0.78) {
-        statusLabel.textContent = "3. Epidermal Diffusion";
-        statusLabel.style.color = "#ea580c";
-        releasedDrugs.setAttribute("opacity", "0");
-      } else {
-        statusLabel.textContent = "4. Systemic Drug Release!";
-        statusLabel.style.color = "#be123c";
-        releasedDrugs.setAttribute("opacity", "1");
-      }
-    }
-
-    window.addEventListener("scroll", animateCarrierOnScroll, { passive: true });
-    animateCarrierOnScroll();
-  });
-</script>
-      
-           
+       </p>   
        <hr>
         <h3 id="Introduction">Introduction</h3>
        
@@ -351,6 +186,186 @@ p.ex1 {
       Kenney and Pezalla, 2024). It has been found that “self-administered subcutaneous immune globulin was $5,386 less costly per 
       patient-year as compared to clinic-administered intravenous immune globulin” (Wu et al, 2025). However, there are limitations,
       including skin irritation from transdermal patches and restrictions on drug loading capacity (Alhakeem et al, 2025). 
+
+      <div id="dds-interactive-picture" style="max-width: 680px; margin: 2rem auto; font-family: system-ui, -apple-system, sans-serif; border: 1px solid #cbd5e1; border-radius: 14px; padding: 20px; background: #f8fafc; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);">
+  
+  <h3 style="margin: 0 0 6px 0; color: #0f172a; text-align: center; font-size: 1.25rem;">
+    Interactive Skin Penetration Explorer
+  </h3>
+  <p style="margin: 0 0 16px 0; color: #475569; text-align: center; font-size: 0.92rem;">
+    <strong>Drag the slider</strong> below (or <strong>drag the needle directly</strong> inside the image) to move the carrier through the skin layers.
+  </p>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center;">
+    
+    <!-- Interactive SVG Picture -->
+    <svg id="dds-skin-svg" viewBox="0 0 320 340" style="width: 100%; max-width: 310px; height: auto; border-radius: 10px; border: 1px solid #94a3b8; background: #ffffff; touch-action: none; user-select: none;">
+      
+      <!-- 1. Surface / Air Zone (y: 0 to 65) -->
+      <rect x="0" y="0" width="320" height="65" fill="#f0f9ff" />
+      <text x="160" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">Surface Application (0 µm)</text>
+
+      <!-- 2. Stratum Corneum ("Brick & Mortar", y: 65 to 115) -->
+      <rect x="0" y="65" width="320" height="50" fill="#d97706" />
+      <!-- Corneocyte bricks -->
+      <g fill="#fef3c7" stroke="#92400e" stroke-width="0.8">
+        <rect x="10" y="71" width="52" height="9" rx="2" />
+        <rect x="70" y="71" width="52" height="9" rx="2" />
+        <rect x="130" y="71" width="52" height="9" rx="2" />
+        <rect x="190" y="71" width="52" height="9" rx="2" />
+        <rect x="250" y="71" width="58" height="9" rx="2" />
+
+        <rect x="30" y="85" width="52" height="9" rx="2" />
+        <rect x="90" y="85" width="52" height="9" rx="2" />
+        <rect x="150" y="85" width="52" height="9" rx="2" />
+        <rect x="210" y="85" width="52" height="9" rx="2" />
+
+        <rect x="10" y="99" width="52" height="9" rx="2" />
+        <rect x="70" y="99" width="52" height="9" rx="2" />
+        <rect x="130" y="99" width="52" height="9" rx="2" />
+        <rect x="190" y="99" width="52" height="9" rx="2" />
+        <rect x="250" y="99" width="58" height="9" rx="2" />
+      </g>
+      <text x="248" y="94" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#451a03" style="paint-order: stroke; stroke: #fef3c7; stroke-width: 2.5px;">Stratum Corneum</text>
+
+      <!-- 3. Viable Epidermis (y: 115 to 195) -->
+      <rect x="0" y="115" width="320" height="80" fill="#fed7aa" />
+      <text x="248" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">Viable Epidermis</text>
+
+      <!-- 4. Dermis & Blood Vessel (y: 195 to 290) -->
+      <rect x="0" y="195" width="320" height="95" fill="#fecdd3" />
+      <text x="248" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#9f1239">Dermis</text>
+      <!-- Blood Vessel -->
+      <path d="M0,252 Q160,236 320,252" fill="none" stroke="#e11d48" stroke-width="20" />
+      <text x="248" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">Systemic Vessel</text>
+
+      <!-- 5. Hypodermis (y: 290 to 340) -->
+      <rect x="0" y="290" width="320" height="50" fill="#fef08a" />
+      <text x="248" y="319" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">Hypodermis</text>
+
+      <!-- Penetration Channel Trail -->
+      <rect id="dds-pic-trail" x="114" y="38" width="12" height="0" fill="rgba(2, 132, 199, 0.25)" rx="6" />
+
+      <!-- Released Drug Payload Particles (Appear in vessel) -->
+      <g id="dds-pic-drugs" opacity="0" style="transition: opacity 0.25s ease;">
+        <circle cx="70" cy="248" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="92" cy="252" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="145" cy="247" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="170" cy="251" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="195" cy="248" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+      </g>
+
+      <!-- DRAGGABLE NANOPARTICLE + MICRONEEDLE -->
+      <g id="dds-pic-carrier" transform="translate(120, 38)" style="cursor: grab;">
+        <!-- Invisible larger hit-target for easy grabbing -->
+        <circle cx="0" cy="5" r="32" fill="transparent" />
+        <!-- Needle Shaft & Tip -->
+        <rect x="-4" y="-26" width="8" height="14" fill="#64748b" rx="2" />
+        <polygon points="-11,12 0,32 11,12" fill="#0284c7" />
+        <!-- Outer PEG Stealth Halo -->
+        <circle cx="0" cy="0" r="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,2" />
+        <!-- Lipid Shell -->
+        <circle cx="0" cy="0" r="12.5" fill="#0284c7" />
+        <!-- Drug Core -->
+        <circle cx="0" cy="0" r="6.5" fill="#f43f5e" />
+        <!-- Targeting Ligands -->
+        <line x1="-17" y1="-6" x2="-23" y2="-10" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="17" y1="-6" x2="23" y2="-10" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <!-- Controls & Live Explanation Panel -->
+    <div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 14px;">
+      
+      <!-- Slider Control -->
+      <div style="background: #ffffff; padding: 14px 16px; border-radius: 10px; border: 1px solid #cbd5e1;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
+          <span>Penetration Depth</span>
+          <span id="dds-depth-readout" style="color: #0284c7;">0 µm (Surface)</span>
+        </div>
+        <input id="dds-depth-slider" type="range" min="0" max="100" value="0" style="width: 100%; cursor: pointer; accent-color: #0284c7;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 4px;">
+          <span>Surface</span>
+          <span>Stratum Corneum</span>
+          <span>Epidermis</span>
+          <span>Dermis</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage Description Card -->
+      <div id="dds-stage-card" style="background: #ffffff; border-left: 5px solid #0284c7; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+        <span id="dds-stage-badge" style="display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;">
+          Stage 1: Application
+        </span>
+        <h4 id="dds-stage-title" style="margin: 0 0 6px 0; color: #0f172a; font-size: 1.08rem;">
+          Surface Contact (0 µm)
+        </h4>
+        <p id="dds-stage-desc" style="margin: 0; color: #334155; font-size: 0.9rem; line-height: 1.5;">
+          The microneedle-nanoparticle carrier rests on the skin surface. Move the slider or pull the needle downward to begin penetration.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    const svg = document.getElementById("dds-skin-svg");
+    const carrier = document.getElementById("dds-pic-carrier");
+    const trail = document.getElementById("dds-pic-trail");
+    const drugs = document.getElementById("dds-pic-drugs");
+    const slider = document.getElementById("dds-depth-slider");
+    const readout = document.getElementById("dds-depth-readout");
+
+    const card = document.getElementById("dds-stage-card");
+    const badge = document.getElementById("dds-stage-badge");
+    const title = document.getElementById("dds-stage-title");
+    const desc = document.getElementById("dds-stage-desc");
+
+    const startY = 38;
+    const endY = 232;
+    let isDragging = false;
+
+    function updatePosition(percent) {
+      percent = Math.min(100, Math.max(0, percent));
+      slider.value = percent;
+
+      const currentY = startY + (percent / 100) * (endY - startY);
+      const microns = Math.round((percent / 100) * 600); // Scaled up to ~600 µm dermal capillary depth
+
+      carrier.setAttribute("transform", `translate(120, ${currentY})`);
+      trail.setAttribute("height", Math.max(0, currentY - startY));
+      readout.textContent = `${microns} µm`;
+
+      if (percent < 18) {
+        badge.textContent = "Stage 1: Application";
+        badge.style.background = "#e0f2fe";
+        badge.style.color = "#0369a1";
+        card.style.borderLeftColor = "#0284c7";
+        title.textContent = "Surface Contact";
+        desc.textContent = "The carrier sits atop the skin. Traditional 1st-gen patches rely purely on slow passive diffusion from here.";
+        drugs.setAttribute("opacity", "0");
+      } else if (percent < 42) {
+        badge.textContent = "Stage 2: Barrier Bypass";
+        badge.style.background = "#fef3c7";
+        badge.style.color = "#92400e";
+        card.style.borderLeftColor = "#d97706";
+        title.textContent = "Piercing the Stratum Corneum (10–20 µm)";
+        desc.textContent = "The micron-scale tip creates a painless micro-channel straight through the 'brick-and-mortar' lipid barrier that blocks large drugs.";
+        drugs.setAttribute("opacity", "0");
+      } else if (percent < 78) {
+        badge.textContent = "Stage 3: Epidermal Transit";
+        badge.style.background = "#ffedd5";
+        badge.style.color = "#9a3412";
+        card.style.borderLeftColor = "#ea580c";
+        title.textContent = "Viable Epidermis Diffusion (50–100 µm)";
+        desc.textContent = "The stealth PEG-coated nanoparticle moves through the avascular epidermis without triggering deep dermal pain receptors.";
+        drugs.setAttribute("opacity", "0");
+      } else {
+        badge.textContent = "Stage 4: Systemic Delivery";
+
     </p>
 
     <h3 id="Future developments and challenges in science">Future developments and challenges in science</h3>
