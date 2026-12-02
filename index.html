@@ -89,174 +89,189 @@ p.ex1 {
        </p>   
        <hr>
 
-  <div id="dds-scroll-syringe" aria-hidden="true">
+<div id="dds-fullheight-tracker" aria-hidden="true">
   <style>
-    #dds-scroll-syringe {
+    #dds-fullheight-tracker {
       position: fixed;
       right: 24px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 72px;
+      top: 24px;
+      bottom: 24px;
+      width: 64px;
       z-index: 9999;
       pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
-      padding: 12px 8px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
-    #dds-scroll-syringe svg {
+    /* Syringe pinned near the top, moves down via JS */
+    #dds-top-syringe {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
       width: 56px;
-      height: 240px;
-      overflow: visible;
+      height: 170px;
+      will-change: transform;
+      z-index: 2;
     }
 
-    #dds-scroll-pct {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: #0369a1;
-      margin-top: 6px;
-      letter-spacing: 0.03em;
+    /* Medicine vial anchored at the bottom */
+    #dds-bottom-vial {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 110px;
+      z-index: 1;
     }
 
-    /* Hide on narrow mobile screens so it doesn't cover article text */
+    /* Subtle vertical guide line connecting syringe to vial */
+    #dds-track-line {
+      position: absolute;
+      top: 150px;
+      bottom: 95px;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(148, 163, 184, 0.4) 0px,
+        rgba(148, 163, 184, 0.4) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      z-index: 0;
+    }
+
+    /* Hide on narrow screens so it never overlaps article text */
     @media (max-width: 900px) {
-      #dds-scroll-syringe {
+      #dds-fullheight-tracker {
         display: none;
       }
     }
   </style>
 
-  <svg viewBox="0 0 80 310" fill="none" xmlns="http://w3.org">
+  <!-- Subtle dotted trajectory line -->
+  <div id="dds-track-line"></div>
+
+  <!-- ================= SYRINGE (STARTS AT TOP OF PAGE) ================= -->
+  <svg id="dds-top-syringe" viewBox="0 0 80 220" fill="none" xmlns="http://w3.org">
     <defs>
-      <!-- Clip path for liquid inside the vial -->
-      <clipPath id="vial-liquid-clip">
-        <rect x="18" y="218" width="44" height="72" rx="6" />
-      </clipPath>
-      <!-- Clip path for liquid inside the syringe barrel -->
-      <clipPath id="syringe-liquid-clip">
+      <clipPath id="top-syringe-fluid-clip">
         <rect x="31" y="52" width="18" height="68" rx="2" />
       </clipPath>
     </defs>
 
-    <!-- ================= MEDICINE VIAL (STATIONARY AT BOTTOM) ================= -->
-    <g id="dds-vial">
-      <!-- Vial Glass Body -->
-      <rect x="16" y="216" width="48" height="76" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
-      
-      <!-- Vial Liquid (drains as user scrolls) -->
-      <g clip-path="url(#vial-liquid-clip)">
-        <rect id="dds-vial-fluid" x="18" y="226" width="44" height="64" fill="#38bdf8" opacity="0.85"/>
-        <!-- Liquid surface meniscus -->
-        <line id="dds-vial-meniscus" x1="18" y1="226" x2="62" y2="226" stroke="#0284c7" stroke-width="2"/>
-      </g>
+    <!-- Steel Needle -->
+    <line x1="40" y1="132" x2="40" y2="205" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Bevel Tip -->
+    <polygon points="39,205 41,205 40,211" fill="#334155"/>
 
-      <!-- Vial Glass Highlight -->
-      <rect x="21" y="222" width="5" height="62" rx="2.5" fill="#ffffff" opacity="0.7"/>
+    <!-- Needle Hub -->
+    <rect x="36" y="122" width="8" height="10" rx="1.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.5"/>
 
-      <!-- Vial Neck -->
-      <rect x="27" y="202" width="26" height="14" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
-
-      <!-- Aluminum Crimp Cap & Rubber Stopper -->
-      <rect x="24" y="193" width="32" height="10" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-      <rect x="33" y="191" width="14" height="4" rx="1" fill="#e11d48"/>
+    <!-- Liquid inside Syringe Barrel -->
+    <g clip-path="url(#top-syringe-fluid-clip)">
+      <rect id="dds-top-syringe-fluid" x="31" y="54" width="18" height="66" fill="#0ea5e9" opacity="0.8"/>
     </g>
 
-    <!-- ================= SYRINGE ASSEMBLY (MOVES DOWN ON SCROLL) ================= -->
-    <g id="dds-syringe-group">
-      <!-- Steel Needle -->
-      <line x1="40" y1="132" x2="40" y2="188" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- Bevel tip -->
-      <polygon points="39,188 41,188 40,193" fill="#334155"/>
+    <!-- Glass Barrel -->
+    <rect x="30" y="50" width="20" height="72" rx="2" fill="rgba(255,255,255,0.4)" stroke="#334155" stroke-width="2.2"/>
 
-      <!-- Needle Hub -->
-      <rect x="36" y="122" width="8" height="10" rx="1.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.5"/>
+    <!-- Finger Flanges -->
+    <rect x="22" y="48" width="36" height="4" rx="2" fill="#334155"/>
 
-      <!-- Syringe Fluid (inside barrel) -->
-      <g clip-path="url(#syringe-liquid-clip)">
-        <rect id="dds-syringe-fluid" x="31" y="54" width="18" height="66" fill="#0ea5e9" opacity="0.75"/>
-      </g>
+    <!-- Graduation Marks -->
+    <line x1="30" y1="64" x2="36" y2="64" stroke="#334155" stroke-width="1.5"/>
+    <line x1="30" y1="76" x2="38" y2="76" stroke="#334155" stroke-width="1.5"/>
+    <line x1="30" y1="88" x2="36" y2="88" stroke="#334155" stroke-width="1.5"/>
+    <line x1="30" y1="100" x2="38" y2="100" stroke="#334155" stroke-width="1.5"/>
+    <line x1="30" y1="112" x2="36" y2="112" stroke="#334155" stroke-width="1.5"/>
 
-      <!-- Syringe Barrel -->
-      <rect x="30" y="50" width="20" height="72" rx="2" fill="rgba(255,255,255,0.35)" stroke="#334155" stroke-width="2.2"/>
-
-      <!-- Barrel Finger Flanges -->
-      <rect x="22" y="48" width="36" height="4" rx="2" fill="#334155"/>
-
-      <!-- Graduation Tick Marks -->
-      <line x1="30" y1="64" x2="36" y2="64" stroke="#334155" stroke-width="1.5"/>
-      <line x1="30" y1="76" x2="38" y2="76" stroke="#334155" stroke-width="1.5"/>
-      <line x1="30" y1="88" x2="36" y2="88" stroke="#334155" stroke-width="1.5"/>
-      <line x1="30" y1="100" x2="38" y2="100" stroke="#334155" stroke-width="1.5"/>
-      <line x1="30" y1="112" x2="36" y2="112" stroke="#334155" stroke-width="1.5"/>
-
-      <!-- Plunger Assembly (moves further down inside barrel as it injects) -->
-      <g id="dds-plunger-group">
-        <!-- Rubber Stopper -->
-        <rect x="31.5" y="52" width="17" height="6" rx="1" fill="#0f172a"/>
-        <!-- Plunger Rod -->
-        <rect x="37.5" y="12" width="5" height="40" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
-        <!-- Thumb Press -->
-        <rect x="26" y="8" width="28" height="4.5" rx="2" fill="#334155"/>
-      </g>
+    <!-- Plunger Assembly -->
+    <g id="dds-top-plunger">
+      <rect x="31.5" y="52" width="17" height="6" rx="1" fill="#0f172a"/>
+      <rect x="37.5" y="12" width="5" height="40" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+      <rect x="26" y="8" width="28" height="4.5" rx="2" fill="#334155"/>
     </g>
   </svg>
 
-  <span id="dds-scroll-pct">0%</span>
+  <!-- ================= MEDICINE BOTTLE / VIAL (AT BOTTOM OF PAGE) ================= -->
+  <svg id="dds-bottom-vial" viewBox="0 0 80 130" fill="none" xmlns="http://w3.org">
+    <defs>
+      <clipPath id="bottom-vial-clip">
+        <rect x="16" y="34" width="48" height="82" rx="8" />
+      </clipPath>
+    </defs>
+
+    <!-- Vial Glass Body -->
+    <rect x="14" y="32" width="52" height="86" rx="9" fill="rgba(248, 250, 252, 0.7)" stroke="#334155" stroke-width="2.5"/>
+
+    <!-- Vial Liquid (rises as syringe injects at the bottom) -->
+    <g clip-path="url(#bottom-vial-clip)">
+      <rect id="dds-bottom-vial-fluid" x="16" y="72" width="48" height="44" fill="#38bdf8" opacity="0.85"/>
+      <line id="dds-bottom-vial-meniscus" x1="16" y1="72" x2="64" y2="72" stroke="#0284c7" stroke-width="2"/>
+    </g>
+
+    <!-- Glass Reflection Highlight -->
+    <rect x="20" y="38" width="5" height="70" rx="2.5" fill="#ffffff" opacity="0.75"/>
+
+    <!-- Vial Neck -->
+    <rect x="26" y="18" width="28" height="14" fill="rgba(241, 245, 249, 0.8)" stroke="#334155" stroke-width="2.5"/>
+
+    <!-- Aluminum Crimp Cap & Rubber Septum -->
+    <rect x="23" y="8" width="34" height="10" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+    <rect x="33" y="6" width="14" height="4" rx="1" fill="#e11d48"/>
+  </svg>
 
   <script>
     (function () {
-      const syringeGroup = document.getElementById("dds-syringe-group");
-      const plungerGroup = document.getElementById("dds-plunger-group");
-      const syringeFluid = document.getElementById("dds-syringe-fluid");
-      const vialFluid = document.getElementById("dds-vial-fluid");
-      const vialMeniscus = document.getElementById("dds-vial-meniscus");
-      const pctLabel = document.getElementById("dds-scroll-pct");
+      const container = document.getElementById("dds-fullheight-tracker");
+      const syringe = document.getElementById("dds-top-syringe");
+      const vial = document.getElementById("dds-bottom-vial");
+      const plunger = document.getElementById("dds-top-plunger");
+      const syringeFluid = document.getElementById("dds-top-syringe-fluid");
+      const vialFluid = document.getElementById("dds-bottom-vial-fluid");
+      const vialMeniscus = document.getElementById("dds-bottom-vial-meniscus");
 
-      function updateSyringeOnScroll() {
+      function updateFullHeightSyringe() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        
-        // Calculate scroll progress from 0 to 1
         const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
 
-        // Phase 1 (0% to 35% scroll): Needle lowers and pierces the vial stopper
-        const insertProgress = Math.min(progress / 0.35, 1);
-        const syringeTranslateY = insertProgress * 46; // Moves needle tip into vial
-        syringeGroup.setAttribute("transform", `translate(0, ${syringeTranslateY})`);
+        // Calculate exact distance so needle tip pierces the vial stopper around 80% scroll
+        const containerHeight = container.clientHeight;
+        const syringeHeight = syringe.clientHeight;
+        const vialHeight = vial.clientHeight;
+        const maxTravel = Math.max(containerHeight - syringeHeight - vialHeight + 42, 0);
 
-        // Phase 2 (35% to 100% scroll): Plunger pushes down & fluid transfers
-        const injectProgress = progress > 0.35 ? (progress - 0.35) / 0.65 : 0;
-        const plungerTranslateY = injectProgress * 58;
-        plungerGroup.setAttribute("transform", `translate(0, ${plungerTranslateY})`);
+        // Phase 1 (0% to 80% scroll): Syringe travels from top of screen down into the vial
+        const travelProgress = Math.min(progress / 0.80, 1);
+        const currentY = travelProgress * maxTravel;
+        syringe.style.transform = `translate(-50%, ${currentY}px)`;
 
-        // Shrink fluid inside syringe barrel as plunger pushes down
-        const barrelFluidY = 54 + plungerTranslateY;
-        const barrelFluidHeight = Math.max(66 - plungerTranslateY, 0);
-        syringeFluid.setAttribute("y", barrelFluidY);
-        syringeFluid.setAttribute("height", barrelFluidHeight);
+        // Phase 2 (80% to 100% scroll): Once needle is inside the vial, plunger pushes down
+        const injectProgress = progress > 0.80 ? (progress - 0.80) / 0.20 : 0;
+        const plungerShift = injectProgress * 58;
+        plunger.setAttribute("transform", `translate(0, ${plungerShift})`);
 
-        // Adjust vial liquid level (rises slightly as drug is injected into vial)
-        const vialTopY = 248 - (injectProgress * 22);
-        const vialHeight = 290 - vialTopY;
-        vialFluid.setAttribute("y", vialTopY);
-        vialFluid.setAttribute("height", vialHeight);
-        vialMeniscus.setAttribute("y1", vialTopY);
-        vialMeniscus.setAttribute("y2", vialTopY);
+        // Drain syringe barrel
+        syringeFluid.setAttribute("y", 54 + plungerShift);
+        syringeFluid.setAttribute("height", Math.max(66 - plungerShift, 0));
 
-        // Update percentage readout
-        pctLabel.textContent = `${Math.round(progress * 100)}%`;
+        // Fill medicine bottle at the bottom
+        const fluidTop = 72 - (injectProgress * 26);
+        vialFluid.setAttribute("y", fluidTop);
+        vialFluid.setAttribute("height", 116 - fluidTop);
+        vialMeniscus.setAttribute("y1", fluidTop);
+        vialMeniscus.setAttribute("y2", fluidTop);
       }
 
-      window.addEventListener("scroll", updateSyringeOnScroll, { passive: true });
-      window.addEventListener("resize", updateSyringeOnScroll);
-      updateSyringeOnScroll();
+      window.addEventListener("scroll", updateFullHeightSyringe, { passive: true });
+      window.addEventListener("resize", updateFullHeightSyringe);
+      updateFullHeightSyringe();
     })();
   </script>
 </div>
