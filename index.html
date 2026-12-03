@@ -69,24 +69,25 @@ p.ex1 {
     background-color: var(--table-stripe) !important;
   }
 
-  #theme-toggle {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 9999;
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border: none;
-    border-radius: 6px;
-    padding: 8px 14px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+#theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 95px; /* or right: 20px; top: 215px; to sit under the needle */
+  z-index: 100;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 </style>
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
