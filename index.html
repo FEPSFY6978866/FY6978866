@@ -43,7 +43,9 @@ p.ex1 {
       .mySlides {display:nne;}
       </style>
      <body style="background-color:#FFFFFF;margin-left:50px;padding-right:150px;">  
-       
+     <button id="theme-toggle" type="button" onclick="toggleTheme()" style="margin: 15px 0; padding: 8px 14px; cursor: pointer;">
+       Dark Mode
+     </button>
        <p class="ex1">
        
        <!table of contents>
@@ -75,100 +77,7 @@ p.ex1 {
          </tr>
        </table>
 
-         <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark/Light Mode Toggle</title>
-    <style>
-        /* Define color variables for light and dark modes */
-        :root {
-            --bg-color: #ffffff;
-            --text-color: #333333;
-            --btn-bg: #f0f0f0;
-            --btn-text: #333333;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #1a1a1a;
-            --text-color: #f0f0f0;
-            --btn-bg: #333333;
-            --btn-text: #f0f0f0;
-        }
-
-        /* Apply variables to the body */
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* Styling the toggle button */
-        #theme-toggle {
-            background-color: var(--btn-bg);
-            color: var(--btn-text);
-            border: 1px solid var(--text-color);
-            padding: 10px 20px;
-            font-size: 1rem;
-            cursor: pointer;
-            border-radius: 5px;
-            margin-top: 20px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        #theme-toggle:hover {
-            opacity: 0.8;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>Welcome to My GitHub Page</h1>
-    <p>Click the button below to switch between light and dark mode.</p>
-    
-    <!-- The toggle button -->
-    <button id="theme-toggle" onclick="toggleTheme()">Switch to Dark Mode</button>
-
-    <script>
-        // Function to handle switching themes
-        function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const button = document.getElementById('theme-toggle');
-
-            if (currentTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                button.textContent = 'Switch to Dark Mode';
-                localStorage.setItem('theme', 'light');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                button.textContent = 'Switch to Light Mode';
-                localStorage.setItem('theme', 'dark');
-            }
-        }
-
-        // Check for saved user preference in localStorage on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            
-            const button = document.getElementById('theme-toggle');
-            if (savedTheme === 'dark') {
-                button.textContent = 'Switch to Light Mode';
-            } else {
-                button.textContent = 'Switch to Dark Mode';
-            }
-        });
-    </script>
-
-</body>
-</html>
+        
        <hr>
        <h3 id="Abstract">Abstract</h3>
 
